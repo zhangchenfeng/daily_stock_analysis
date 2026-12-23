@@ -1405,6 +1405,9 @@ class Config:
     # Unified temperature for all LLM calls (LLM_TEMPERATURE); legacy per-provider temps are fallback only
     llm_temperature: float = 0.7
 
+    # Optional reasoning effort for reasoning-capable models (LLM_REASONING_EFFORT), e.g. low/medium/high/xhigh/max
+    llm_reasoning_effort: str = ""
+
     # Provider prompt-cache controls. These do not control provider implicit cache.
     llm_prompt_cache_telemetry_enabled: bool = True
     llm_prompt_cache_hints_enabled: bool = False
@@ -2368,6 +2371,7 @@ class Config:
             litellm_model=litellm_model,
             litellm_fallback_models=litellm_fallback_models,
             llm_temperature=resolve_unified_llm_temperature(litellm_model),
+            llm_reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "") or "",
             litellm_config_path=litellm_config_path,
             llm_models_source=llm_models_source,
             llm_channels=llm_channels,

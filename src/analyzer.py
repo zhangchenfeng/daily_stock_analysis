@@ -4438,6 +4438,8 @@ Output strictly in the following JSON format. This is a complete Decision Dashbo
                     requested_temperature,
                     model_list=recovery_model_list,
                 )
+                if getattr(config, "llm_reasoning_effort", ""):
+                    call_kwargs["reasoning_effort"] = config.llm_reasoning_effort
                 route_context = build_provider_cache_route_context(
                     model=model,
                     provider=usage_provider,
